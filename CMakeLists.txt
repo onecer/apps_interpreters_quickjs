@@ -6,7 +6,7 @@ set(prefix "/usr/local")
 
 set(QUICKJS_DIR ${CMAKE_CURRENT_LIST_DIR})
 
-if(CONFIG_DARWIN)
+if(CONFIG_DARWIN OR CMAKE_HOST_APPLE)
   set(CONFIG_CLANG y)
   set(CONFIG_DEFAULT_AR y)
 endif()
@@ -118,6 +118,9 @@ set(QUICKJS_SRC
     ${QUICKJS_DIR}/profile_utils.c
     ${QUICKJS_DIR}/quickjs-debugger.c
     ${QUICKJS_DIR}/quickjs-memorydump.c)
+if(CMAKE_HOST_APPLE)
+  list(APPEND QUICKJS_COMMON_OPT -include sys/types.h)
+endif()
 add_library(quickjs ${QUICKJS_SRC})
 target_compile_options(quickjs PRIVATE ${QUICKJS_COMMON_OPT})
 target_compile_definitions(quickjs PRIVATE ${QUICKJS_DEF})
